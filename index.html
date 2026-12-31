@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rhinovate — Électricité, plomberie et chauffage en Belgique</title>
+  <meta name="description" content="Rhinovate intervient à domicile en Belgique pour l'électricité, la plomberie et le chauffage. Préparez une demande de devis en quelques questions.">
+  <meta name="theme-color" content="#1A1A1A">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <noscript>
+    <style>
+      #loader { display: none !important; }
+      .quote-step { display: block !important; margin-top: 1.4rem; }
+      #quote-next, #quote-back { display: none !important; }
+      #quote-submit { display: inline-flex !important; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <div id="loader" role="status" aria-live="polite" aria-busy="true">
+    <div class="loader-panel">
+      <div class="loader-brand">
+        <svg class="mark mark-lg" viewBox="0 0 46 46" aria-hidden="true">
+          <rect width="21" height="21" fill="currentColor"/>
+          <rect x="25" width="21" height="21" fill="currentColor"/>
+          <rect y="25" width="21" height="21" fill="currentColor"/>
+          <rect x="25" y="25" width="21" height="21" fill="currentColor"/>
+        </svg>
+        <p class="wordmark"><span class="wordmark-rhino">RHINO</span><span class="wordmark-vate">VATE</span></p>
+      </div>
+      <p class="loader-tag">Vos rénovations avec le Rhino</p>
+      <div class="loader-track" aria-hidden="true"><span id="loader-bar"></span></div>
+      <p id="loader-label">Chargement des visuels</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-bar">
+      <a class="brand" href="#accueil">
+        <svg class="mark" viewBox="0 0 46 46" aria-hidden="true">
+          <rect width="21" height="21" fill="currentColor"/>
+          <rect x="25" width="21" height="21" fill="currentColor"/>
+          <rect y="25" width="21" height="21" fill="currentColor"/>
+          <rect x="25" y="25" width="21" height="21" fill="currentColor"/>
+        </svg>
+        <span class="brand-text">
+          <span class="wordmark"><span class="wordmark-rhino">RHINO</span><span class="wordmark-vate">VATE</span></span>
+          <span class="brand-line">Électricité · Plomberie · Chauffage</span>
+        </span>
+      </a>
+      <nav id="site-nav" class="site-nav" aria-label="Sections">
+        <a href="#metiers">Métiers</a>
+        <a href="#interventions">Interventions</a>
+        <a href="#deroulement">Déroulement</a>
+        <a href="#devis">Devis</a>
+        <a href="#contact">Contact</a>
+        <a class="btn btn-green nav-cta" href="#devis">Demander un devis</a>
+      </nav>
+      <a class="header-phone" href="tel:+32472020305">0472 02 03 05</a>
+      <a class="btn btn-green header-cta" href="#devis">Demander un devis</a>
+      <button type="button" id="nav-toggle" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="hero" id="accueil" data-slider tabindex="0" aria-roledescription="carrousel" aria-label="Travaux résidentiels">
+      <div class="hero-frame">
+        <div class="hero-slides">
+          <article class="slide is-active" id="slide-renovation" aria-hidden="false" data-kicker="Rénovation" data-title="Les lots techniques du logement, traités ensemble." data-text="Tableau, tuyauterie et chauffage : un seul interlocuteur pour la maison.">
+            <img src="assets/images/slide-renovation.jpg" width="1280" height="720" alt="Coin technique d'une maison : coffret électrique ouvert, tuyauteries et chaudière murale." fetchpriority="high">
+          </article>
+          <article class="slide" id="slide-electricite" aria-hidden="true" data-kicker="Électricité" data-trade="electricite" data-job="tableau" data-title="Du coffret aux prises, une installation claire." data-text="Mise en conformité, circuits neufs et dépannage chez le particulier.">
+            <img src="assets/images/slide-electricite.jpg" width="1280" height="720" alt="Technicien devant un tableau électrique résidentiel ouvert, en train de contrôler les disjoncteurs.">
+          </article>
+          <article class="slide" id="slide-plomberie" aria-hidden="true" data-kicker="Plomberie" data-trade="plomberie" data-job="fuite" data-title="L'eau du logement, de la fuite à la salle de bain." data-text="Alimentation, évacuation, sanitaires et chauffe-eau.">
+            <img src="assets/images/slide-plomberie.jpg" width="1280" height="720" alt="Plombier de dos qui règle un mitigeur de douche dans une salle de bain claire.">
+          </article>
+          <article class="slide" id="slide-chauffage" aria-hidden="true" data-kicker="Chauffage" data-trade="chauffage" data-job="chaudiere" data-title="La chaleur du logement, réglée pour la saison." data-text="Chaudière, radiateurs, plancher chauffant ou pompe à chaleur.">
+            <img src="assets/images/slide-chauffage.jpg" width="1280" height="720" alt="Technicien accroupi à côté d'une chaudière murale, la main sur une conduite en cuivre.">
+          </article>
+        </div>
+        <div class="hero-card">
+          <p class="eyebrow" id="hero-kicker">Rénovation</p>
+          <h1 id="hero-title">Les lots techniques du logement, traités ensemble.</h1>
+          <p id="hero-text">Tableau, tuyauterie et chauffage : un seul interlocuteur pour la maison.</p>
+          <a id="hero-link" href="#devis">Préparer un devis</a>
+        </div>
+        <div class="hero-controls">
+          <button type="button" id="hero-prev" aria-label="Diapositive précédente">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 3 L5 9 L11 15" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <div class="hero-dots" role="tablist" aria-label="Choisir une diapositive">
+            <button type="button" role="tab" aria-label="Diapositive 1" aria-selected="true" aria-controls="slide-renovation" data-dot="0"></button>
+            <button type="button" role="tab" aria-label="Diapositive 2" aria-selected="false" aria-controls="slide-electricite" data-dot="1" tabindex="-1"></button>
+            <button type="button" role="tab" aria-label="Diapositive 3" aria-selected="false" aria-controls="slide-plomberie" data-dot="2" tabindex="-1"></button>
+            <button type="button" role="tab" aria-label="Diapositive 4" aria-selected="false" aria-controls="slide-chauffage" data-dot="3" tabindex="-1"></button>
+          </div>
+          <button type="button" id="hero-next" aria-label="Diapositive suivante">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 3 L13 9 L7 15" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          </button>
+          <button type="button" id="hero-pause" aria-pressed="false">Pause</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="metiers">
+      <div class="wrap">
+        <h2 class="section-title">Trois métiers, dans le logement.</h2>
+        <p class="lede">Rhinovate intervient chez les particuliers en Belgique. Le devis part d'une intervention précise : électricité, plomberie ou chauffage.</p>
+        <div class="trade-grid">
+          <article class="trade">
+            <p class="kicker">Électricité</p>
+            <h3>Le coffret et les circuits</h3>
+            <p>Mise en conformité, rénovation du câblage, prises, éclairage et dépannage.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="electricite">Devis électricité</button>
+          </article>
+          <article class="trade">
+            <p class="kicker">Plomberie</p>
+            <h3>L'eau du quotidien</h3>
+            <p>Fuites, débouchage, salle de bain, cuisine et chauffe-eau.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="plomberie">Devis plomberie</button>
+          </article>
+          <article class="trade">
+            <p class="kicker">Chauffage</p>
+            <h3>La chaleur de la maison</h3>
+            <p>Chaudière, radiateurs, plancher chauffant, pompe à chaleur et entretien.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="chauffage">Devis chauffage</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="interventions">
+      <div class="wrap">
+        <h2 class="section-title">Interventions courantes</h2>
+        <p class="lede">Choisissez le travail le plus proche de votre situation. La demande reprend ce choix, vous n'avez plus qu'à préciser le logement.</p>
+        <div class="filters" role="toolbar" aria-label="Filtrer les interventions">
+          <button type="button" aria-pressed="true" data-filter="tous">Tout</button>
+          <button type="button" aria-pressed="false" data-filter="electricite">Électricité</button>
+          <button type="button" aria-pressed="false" data-filter="plomberie">Plomberie</button>
+          <button type="button" aria-pressed="false" data-filter="chauffage">Chauffage</button>
+        </div>
+        <div class="job-grid">
+          <article class="job" data-trade="electricite" data-job="tableau">
+            <p class="kicker">Électricité</p>
+            <h3>Mise en conformité du tableau</h3>
+            <p>Remplacement ou réorganisation du coffret, différentiels et circuits repérés.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="electricite" data-quote-job="tableau">Devis</button>
+          </article>
+          <article class="job" data-trade="electricite" data-job="cablage">
+            <p class="kicker">Électricité</p>
+            <h3>Rénovation du câblage</h3>
+            <p>Remise à niveau des lignes d'un logement ancien.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="electricite" data-quote-job="cablage">Devis</button>
+          </article>
+          <article class="job" data-trade="electricite" data-job="circuits">
+            <p class="kicker">Électricité</p>
+            <h3>Prises et éclairage</h3>
+            <p>Ajout de circuits, de points lumineux et de prises.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="electricite" data-quote-job="circuits">Devis</button>
+          </article>
+          <article class="job" data-trade="electricite" data-job="depannage-elec">
+            <p class="kicker">Électricité</p>
+            <h3>Dépannage électrique</h3>
+            <p>Panne, disjoncteur qui saute, prise ou circuit hors service.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="electricite" data-quote-job="depannage-elec">Devis</button>
+          </article>
+          <article class="job" data-trade="plomberie" data-job="fuite">
+            <p class="kicker">Plomberie</p>
+            <h3>Fuite d'eau</h3>
+            <p>Recherche et réparation d'une fuite visible.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="plomberie" data-quote-job="fuite">Devis</button>
+          </article>
+          <article class="job" data-trade="plomberie" data-job="debouchage">
+            <p class="kicker">Plomberie</p>
+            <h3>Débouchage</h3>
+            <p>Évier, douche, WC ou colonne bouchée.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="plomberie" data-quote-job="debouchage">Devis</button>
+          </article>
+          <article class="job" data-trade="plomberie" data-job="salle-de-bain">
+            <p class="kicker">Plomberie</p>
+            <h3>Salle de bain</h3>
+            <p>Alimentation et évacuation pour une rénovation sanitaire.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="plomberie" data-quote-job="salle-de-bain">Devis</button>
+          </article>
+          <article class="job" data-trade="plomberie" data-job="alimentation">
+            <p class="kicker">Plomberie</p>
+            <h3>Cuisine et alimentation</h3>
+            <p>Évier, lave-vaisselle, robinetterie et arrivées d'eau.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="plomberie" data-quote-job="alimentation">Devis</button>
+          </article>
+          <article class="job" data-trade="plomberie" data-job="chauffe-eau">
+            <p class="kicker">Plomberie</p>
+            <h3>Chauffe-eau</h3>
+            <p>Remplacement ou dépannage du préparateur d'eau chaude.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="plomberie" data-quote-job="chauffe-eau">Devis</button>
+          </article>
+          <article class="job" data-trade="chauffage" data-job="panne-chauffage">
+            <p class="kicker">Chauffage</p>
+            <h3>Panne de chauffage</h3>
+            <p>Chaudière en sécurité, plus d'eau chaude ou radiateur froid.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="chauffage" data-quote-job="panne-chauffage">Devis</button>
+          </article>
+          <article class="job" data-trade="chauffage" data-job="chaudiere">
+            <p class="kicker">Chauffage</p>
+            <h3>Remplacement de chaudière</h3>
+            <p>Dépose et pose, avec les raccordements du logement.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="chauffage" data-quote-job="chaudiere">Devis</button>
+          </article>
+          <article class="job" data-trade="chauffage" data-job="pac">
+            <p class="kicker">Chauffage</p>
+            <h3>Pompe à chaleur</h3>
+            <p>Installation d'une pompe à chaleur pour la maison.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="chauffage" data-quote-job="pac">Devis</button>
+          </article>
+          <article class="job" data-trade="chauffage" data-job="radiateurs">
+            <p class="kicker">Chauffage</p>
+            <h3>Radiateurs</h3>
+            <p>Remplacement, déplacement ou ajout de radiateurs.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="chauffage" data-quote-job="radiateurs">Devis</button>
+          </article>
+          <article class="job" data-trade="chauffage" data-job="plancher">
+            <p class="kicker">Chauffage</p>
+            <h3>Plancher chauffant</h3>
+            <p>Pose ou reprise d'un plancher chauffant hydraulique.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="chauffage" data-quote-job="plancher">Devis</button>
+          </article>
+          <article class="job" data-trade="chauffage" data-job="entretien">
+            <p class="kicker">Chauffage</p>
+            <h3>Entretien</h3>
+            <p>Entretien périodique de la chaudière.</p>
+            <button type="button" class="btn btn-line" data-quote-trade="chauffage" data-quote-job="entretien">Devis</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="deroulement">
+      <div class="wrap">
+        <h2 class="section-title">Comment ça se passe</h2>
+        <ol class="flow">
+          <li>
+            <span class="flow-num">01</span>
+            <h3>Vous décrivez</h3>
+            <p>Métier, intervention, logement, commune et délai. Deux minutes suffisent.</p>
+          </li>
+          <li>
+            <span class="flow-num">02</span>
+            <h3>Vous envoyez</h3>
+            <p>Le récapitulatif part avec votre messagerie, à contact@rhinovate.be.</p>
+          </li>
+          <li>
+            <span class="flow-num">03</span>
+            <h3>On confirme</h3>
+            <p>Rhinovate vous recontacte pour préciser l'accès et le rendez-vous.</p>
+          </li>
+          <li>
+            <span class="flow-num">04</span>
+            <h3>Le prix avant les travaux</h3>
+            <p>Le montant est annoncé avant l'intervention. La demande est sans engagement.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="devis">
+      <div class="wrap">
+        <div class="quote-head">
+          <h2 class="section-title">Préparer une demande de devis</h2>
+          <p class="lede">Cinq questions, puis un récapitulatif. Pour une fuite en cours ou une panne de chauffage, choisissez le délai « Aujourd'hui ».</p>
+        </div>
+        <div class="quote-card">
+          <div id="quote-confirm" class="confirm" hidden>
+            <h3 id="quote-confirm-title" tabindex="-1">Votre demande est prête</h3>
+            <p>Envoyez le récapitulatif depuis votre messagerie pour que Rhinovate le reçoive. Rien n'est transmis tant que l'e-mail n'est pas parti. La demande est sans engagement.</p>
+            <p class="ref" id="quote-ref"></p>
+            <textarea id="quote-copy-source" readonly aria-label="Récapitulatif de la demande"></textarea>
+            <div class="quote-nav">
+              <a class="btn btn-green" id="quote-mailto" href="mailto:contact@rhinovate.be">Ouvrir l'e-mail</a>
+              <button type="button" class="btn btn-line" id="quote-copy">Copier le récapitulatif</button>
+              <button type="button" class="btn btn-line" id="quote-reset">Nouvelle demande</button>
+            </div>
+          </div>
+          <div id="quote-fields">
+            <p id="quote-path" class="quote-path"></p>
+            <p id="quote-progress">Étape 1 sur 6</p>
+            <div class="progress-track" aria-hidden="true"><span id="quote-progress-bar"></span></div>
+            <form id="quote-form" action="mailto:contact@rhinovate.be" method="post" enctype="text/plain">
+              <fieldset class="quote-step is-current" data-step="1">
+                <legend>Quel métier concerne la demande ?</legend>
+                <p class="step-error" aria-live="polite"></p>
+                <div class="choice-grid trades">
+                  <label class="choice">
+                    <input type="radio" name="trade" value="electricite" data-label="Électricité" required>
+                    <span class="choice-title">Électricité</span>
+                    <span class="choice-text">Tableau, circuits, éclairage, dépannage.</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="trade" value="plomberie" data-label="Plomberie">
+                    <span class="choice-title">Plomberie</span>
+                    <span class="choice-text">Fuites, sanitaires, alimentation, chauffe-eau.</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="trade" value="chauffage" data-label="Chauffage">
+                    <span class="choice-title">Chauffage</span>
+                    <span class="choice-text">Chaudière, radiateurs, pompe à chaleur.</span>
+                  </label>
+                  <label class="choice">
+                    <input type="radio" name="trade" value="plusieurs" data-label="Plusieurs métiers">
+                    <span class="choice-title">Plusieurs métiers</span>
+                    <span class="choice-text">Le chantier mélange au moins deux lots.</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="quote-step" data-step="2">
+                <legend>Quelle intervention ?</legend>
+                <p class="step-error" aria-live="polite"></p>
+                <p class="group-label" data-group="electricite">Électricité</p>
+                <div class="choice-grid jobs">
+                  <label class="choice"><input type="radio" name="job" value="tableau" data-trade="electricite" data-label="Mise en conformité du tableau" required><span class="choice-title">Mise en conformité du tableau</span></label>
+                  <label class="choice"><input type="radio" name="job" value="cablage" data-trade="electricite" data-label="Rénovation du câblage"><span class="choice-title">Rénovation du câblage</span></label>
+                  <label class="choice"><input type="radio" name="job" value="circuits" data-trade="electricite" data-label="Prises et éclairage"><span class="choice-title">Prises et éclairage</span></label>
+                  <label class="choice"><input type="radio" name="job" value="depannage-elec" data-trade="electricite" data-label="Dépannage électrique"><span class="choice-title">Dépannage électrique</span></label>
+                </div>
+                <p class="group-label" data-group="plomberie">Plomberie</p>
+                <div class="choice-grid jobs">
+                  <label class="choice"><input type="radio" name="job" value="fuite" data-trade="plomberie" data-label="Fuite d'eau"><span class="choice-title">Fuite d'eau</span></label>
+                  <label class="choice"><input type="radio" name="job" value="debouchage" data-trade="plomberie" data-label="Débouchage"><span class="choice-title">Débouchage</span></label>
+                  <label class="choice"><input type="radio" name="job" value="salle-de-bain" data-trade="plomberie" data-label="Salle de bain"><span class="choice-title">Salle de bain</span></label>
+                  <label class="choice"><input type="radio" name="job" value="alimentation" data-trade="plomberie" data-label="Cuisine et alimentation"><span class="choice-title">Cuisine et alimentation</span></label>
+                  <label class="choice"><input type="radio" name="job" value="chauffe-eau" data-trade="plomberie" data-label="Chauffe-eau"><span class="choice-title">Chauffe-eau</span></label>
+                </div>
+                <p class="group-label" data-group="chauffage">Chauffage</p>
+                <div class="choice-grid jobs">
+                  <label class="choice"><input type="radio" name="job" value="panne-chauffage" data-trade="chauffage" data-label="Panne de chauffage"><span class="choice-title">Panne de chauffage</span></label>
+                  <label class="choice"><input type="radio" name="job" value="chaudiere" data-trade="chauffage" data-label="Remplacement de chaudière"><span class="choice-title">Remplacement de chaudière</span></label>
+                  <label class="choice"><input type="radio" name="job" value="pac" data-trade="chauffage" data-label="Pompe à chaleur"><span class="choice-title">Pompe à chaleur</span></label>
+                  <label class="choice"><input type="radio" name="job" value="radiateurs" data-trade="chauffage" data-label="Radiateurs"><span class="choice-title">Radiateurs</span></label>
+                  <label class="choice"><input type="radio" name="job" value="plancher" data-trade="chauffage" data-label="Plancher chauffant"><span class="choice-title">Plancher chauffant</span></label>
+                  <label class="choice"><input type="radio" name="job" value="entretien" data-trade="chauffage" data-label="Entretien"><span class="choice-title">Entretien</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="quote-step" data-step="3">
+                <legend>Le logement</legend>
+                <p class="step-error" aria-live="polite"></p>
+                <div class="choice-grid three">
+                  <label class="choice"><input type="radio" name="housing" value="maison" data-label="Maison" required><span class="choice-title">Maison</span></label>
+                  <label class="choice"><input type="radio" name="housing" value="appartement" data-label="Appartement"><span class="choice-title">Appartement</span></label>
+                  <label class="choice"><input type="radio" name="housing" value="autre" data-label="Autre logement"><span class="choice-title">Autre logement</span></label>
+                </div>
+                <div class="form-grid two">
+                  <div>
+                    <label class="field" for="postal"><span>Code postal</span>
+                      <input id="postal" name="postal" type="text" inputmode="numeric" autocomplete="postal-code" pattern="[1-9][0-9]{3}" required aria-describedby="postal-error">
+                    </label>
+                    <p class="field-error" id="postal-error"></p>
+                  </div>
+                  <div>
+                    <label class="field" for="city"><span>Commune</span>
+                      <input id="city" name="city" type="text" autocomplete="address-level2" required aria-describedby="city-error">
+                    </label>
+                    <p class="field-error" id="city-error"></p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="quote-step" data-step="4">
+                <legend>Le délai et le détail</legend>
+                <p class="step-error" aria-live="polite"></p>
+                <div class="choice-grid three">
+                  <label class="choice"><input type="radio" name="timing" value="aujourdhui" data-label="Aujourd'hui" required><span class="choice-title">Aujourd'hui</span><span class="choice-text">Fuite, panne, plus de chauffage.</span></label>
+                  <label class="choice"><input type="radio" name="timing" value="semaine" data-label="Cette semaine"><span class="choice-title">Cette semaine</span></label>
+                  <label class="choice"><input type="radio" name="timing" value="planifier" data-label="À planifier"><span class="choice-title">À planifier</span></label>
+                </div>
+                <div class="form-grid">
+                  <label class="field" for="details"><span>Décrivez le besoin</span>
+                    <textarea id="details" name="details" minlength="15" required aria-describedby="details-error" placeholder="Exemple : le différentiel du tableau saute dès qu'on branche le four."></textarea>
+                  </label>
+                  <p class="field-error" id="details-error"></p>
+                </div>
+              </fieldset>
+
+              <fieldset class="quote-step" data-step="5">
+                <legend>Vos coordonnées</legend>
+                <p class="step-error" aria-live="polite"></p>
+                <div class="form-grid two">
+                  <div>
+                    <label class="field" for="fullname"><span>Nom</span>
+                      <input id="fullname" name="fullname" type="text" autocomplete="name" required aria-describedby="fullname-error">
+                    </label>
+                    <p class="field-error" id="fullname-error"></p>
+                  </div>
+                  <div>
+                    <label class="field" for="phone"><span>Téléphone</span>
+                      <input id="phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="phone-error" placeholder="0472 00 00 00">
+                    </label>
+                    <p class="field-error" id="phone-error"></p>
+                  </div>
+                  <div>
+                    <label class="field" for="email"><span>E-mail</span>
+                      <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error">
+                    </label>
+                    <p class="field-error" id="email-error"></p>
+                  </div>
+                </div>
+                <p class="group-label">Créneau de rappel</p>
+                <div class="choice-grid three">
+                  <label class="choice"><input type="radio" name="callback" value="matin" data-label="Matin" required><span class="choice-title">Matin</span></label>
+                  <label class="choice"><input type="radio" name="callback" value="apres-midi" data-label="Après-midi"><span class="choice-title">Après-midi</span></label>
+                  <label class="choice"><input type="radio" name="callback" value="indifferent" data-label="Indifférent"><span class="choice-title">Indifférent</span></label>
+                </div>
+                <label class="check" for="consent">
+                  <input id="consent" name="consent" type="checkbox" value="oui" required aria-describedby="consent-error">
+                  <span>J'accepte d'être recontacté au sujet de cette demande.</span>
+                </label>
+                <p class="field-error" id="consent-error"></p>
+              </fieldset>
+
+              <fieldset class="quote-step" data-step="6">
+                <legend>Vérifiez avant l'envoi</legend>
+                <dl class="review" id="quote-review"></dl>
+              </fieldset>
+
+              <div class="quote-nav">
+                <button type="button" class="btn btn-line" id="quote-back" hidden>Retour</button>
+                <button type="button" class="btn btn-green" id="quote-next">Continuer</button>
+                <button type="submit" class="btn btn-green" id="quote-submit" hidden>Envoyer la demande</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 class="section-title">Contacter Rhinovate</h2>
+          <p class="lede">Un appel, ou la demande de devis. Les interventions concernent les logements en Belgique.</p>
+        </div>
+        <div>
+          <a class="contact-link" href="tel:+32472020305">0472 02 03 05</a><br>
+          <a class="contact-link" href="mailto:contact@rhinovate.be">contact@rhinovate.be</a>
+          <p class="contact-meta">Sur rendez-vous · Particuliers · rhinovate.be</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg class="mark" viewBox="0 0 46 46" aria-hidden="true">
+            <rect width="21" height="21" fill="currentColor"/>
+            <rect x="25" width="21" height="21" fill="currentColor"/>
+            <rect y="25" width="21" height="21" fill="currentColor"/>
+            <rect x="25" y="25" width="21" height="21" fill="currentColor"/>
+          </svg>
+          <span class="wordmark"><span class="wordmark-rhino">RHINO</span><span class="wordmark-vate">VATE</span></span>
+        </div>
+        <p class="footer-slogan">Vos rénovations avec le Rhino</p>
+        <p class="footer-copy">Électricité, plomberie et chauffage pour les logements en Belgique.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#metiers">Métiers</a>
+        <a href="#interventions">Interventions</a>
+        <a href="#devis">Devis</a>
+        <a href="tel:+32472020305">0472 02 03 05</a>
+        <a href="mailto:contact@rhinovate.be">contact@rhinovate.be</a>
+      </div>
+    </div>
+    <p class="legal">Demande de devis sans engagement. Le prix est confirmé avant les travaux.</p>
+  </footer>
+
+  <script type="application/json" id="preload-manifest">
+    ["assets/images/slide-renovation.jpg","assets/images/slide-electricite.jpg","assets/images/slide-plomberie.jpg","assets/images/slide-chauffage.jpg"]
+  </script>
+  <script src="js/loader.js" defer></script>
+  <script src="js/slider.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/quote.js" defer></script>
+</body>
+</html>
