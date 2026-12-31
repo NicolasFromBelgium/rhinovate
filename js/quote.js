@@ -15,7 +15,12 @@
   var confirmBox = document.getElementById("quote-confirm");
   var formWrap = document.getElementById("quote-fields");
   var current = 0;
+  var copied = false;
   var email = "contact@rhinovate.be";
+
+  function t(key, vars) {
+    return window.Rhinovate.t(key, vars);
+  }
 
   function selected(name) {
     return form.querySelector('input[name="' + name + '"]:checked');
@@ -84,7 +89,7 @@
     var last = current === steps.length - 1;
     nextBtn.hidden = last;
     submitBtn.hidden = !last;
-    progress.textContent = "Étape " + (current + 1) + " sur " + steps.length;
+    progress.textContent = t("quote.step", { n: current + 1, total: steps.length });
     if (progressBar) progressBar.style.width = ((current + 1) / steps.length) * 100 + "%";
     if (last) fillReview();
     updatePath();
@@ -111,25 +116,25 @@
     var step = steps[index];
     clearErrors(step);
     if (index === 0 && !selected("trade")) {
-      setError(step, "Choisissez un métier.");
+      setError(step, t("err.trade"));
       return false;
     }
     if (index === 1 && !selected("job")) {
-      setError(step, "Choisissez une intervention.");
+      setError(step, t("err.job"));
       return false;
     }
     if (index === 2) {
       var housingOk = true;
       if (!selected("housing")) {
-        setError(step, "Indiquez le type de logement.");
+        setError(step, t("err.housing"));
         housingOk = false;
       }
       if (!isPostal(document.getElementById("postal").value)) {
-        invalidate("postal", "Entrez un code postal belge à 4 chiffres.");
+        invalidate("postal", t("err.postal"));
         housingOk = false;
       }
       if (document.getElementById("city").value.trim().length < 2) {
-        invalidate("city", "Indiquez la commune.");
+        invalidate("city", t("err.city"));
         housingOk = false;
       }
       return housingOk;
@@ -137,11 +142,11 @@
     if (index === 3) {
       var timingOk = true;
       if (!selected("timing")) {
-        setError(step, "Indiquez le délai.");
+        setError(step, t("err.timing"));
         timingOk = false;
       }
       if (document.getElementById("details").value.trim().length < 15) {
-        invalidate("details", "Décrivez le besoin en une ou deux phrases.");
+        invalidate("details", t("err.details"));
         timingOk = false;
       }
       return timingOk;
@@ -149,23 +154,23 @@
     if (index === 4) {
       var contactOk = true;
       if (document.getElementById("fullname").value.trim().length < 2) {
-        invalidate("fullname", "Indiquez votre nom.");
+        invalidate("fullname", t("err.name"));
         contactOk = false;
       }
       if (!isPhone(document.getElementById("phone").value)) {
-        invalidate("phone", "Entrez un numéro belge, par exemple 0472 02 03 05.");
+        invalidate("phone", t("err.phone"));
         contactOk = false;
       }
       if (!isEmail(document.getElementById("email").value)) {
-        invalidate("email", "Entrez une adresse e-mail valide.");
+        invalidate("email", t("err.email"));
         contactOk = false;
       }
       if (!selected("callback")) {
-        setError(step, "Choisissez un créneau de rappel.");
+        setError(step, t("err.callback"));
         contactOk = false;
       }
       if (!document.getElementById("consent").checked) {
-        invalidate("consent", "Cochez la case pour être recontacté.");
+        invalidate("consent", t("err.consent"));
         contactOk = false;
       }
       return contactOk;
@@ -186,16 +191,16 @@
 
   function fillReview() {
     var items = [
-      ["Métier", labelOf(selected("trade")), 0],
-      ["Intervention", labelOf(selected("job")), 1],
-      ["Logement", labelOf(selected("housing")), 2],
-      ["Lieu", document.getElementById("postal").value.trim() + " " + document.getElementById("city").value.trim(), 2],
-      ["Délai", labelOf(selected("timing")), 3],
-      ["Détail", document.getElementById("details").value.trim(), 3],
-      ["Nom", document.getElementById("fullname").value.trim(), 4],
-      ["Téléphone", document.getElementById("phone").value.trim(), 4],
-      ["E-mail", document.getElementById("email").value.trim(), 4],
-      ["Rappel", labelOf(selected("callback")), 4]
+      [t("review.trade"), labelOf(selected("trade")), 0],
+      [t("review.job"), labelOf(selected("job")), 1],
+      [t("review.housing"), labelOf(selected("housing")), 2],
+      [t("review.place"), document.getElementById("postal").value.trim() + " " + document.getElementById("city").value.trim(), 2],
+      [t("review.timing"), labelOf(selected("timing")), 3],
+      [t("review.details"), document.getElementById("details").value.trim(), 3],
+      [t("review.name"), document.getElementById("fullname").value.trim(), 4],
+      [t("review.phone"), document.getElementById("phone").value.trim(), 4],
+      [t("review.email"), document.getElementById("email").value.trim(), 4],
+      [t("review.callback"), labelOf(selected("callback")), 4]
     ];
     review.innerHTML = "";
     items.forEach(function (item) {
@@ -208,7 +213,7 @@
       var edit = document.createElement("button");
       edit.type = "button";
       edit.className = "review-edit";
-      edit.textContent = "Modifier";
+      edit.textContent = t("review.edit");
       edit.addEventListener("click", function () {
         show(item[2], true);
       });
@@ -234,33 +239,35 @@
 
   function buildBody(ref) {
     return [
-      "Demande de devis Rhinovate",
-      "Référence : " + ref,
+      t("mail.title"),
+      t("mail.ref") + " " + ref,
       "",
-      "Métier : " + labelOf(selected("trade")),
-      "Intervention : " + labelOf(selected("job")),
-      "Logement : " + labelOf(selected("housing")),
-      "Code postal : " + document.getElementById("postal").value.trim(),
-      "Commune : " + document.getElementById("city").value.trim(),
-      "Délai : " + labelOf(selected("timing")),
-      "Détail :",
+      t("mail.trade") + " " + labelOf(selected("trade")),
+      t("mail.job") + " " + labelOf(selected("job")),
+      t("mail.housing") + " " + labelOf(selected("housing")),
+      t("mail.postal") + " " + document.getElementById("postal").value.trim(),
+      t("mail.city") + " " + document.getElementById("city").value.trim(),
+      t("mail.timing") + " " + labelOf(selected("timing")),
+      t("mail.details"),
       document.getElementById("details").value.trim(),
       "",
-      "Nom : " + document.getElementById("fullname").value.trim(),
-      "Téléphone : " + document.getElementById("phone").value.trim(),
-      "E-mail : " + document.getElementById("email").value.trim(),
-      "Rappel souhaité : " + labelOf(selected("callback")),
+      t("mail.name") + " " + document.getElementById("fullname").value.trim(),
+      t("mail.phone") + " " + document.getElementById("phone").value.trim(),
+      t("mail.email") + " " + document.getElementById("email").value.trim(),
+      t("mail.callback") + " " + labelOf(selected("callback")),
       "",
-      "Demande sans engagement."
+      t("mail.footer")
     ].join("\n");
   }
 
   function showConfirm(ref, body) {
     formWrap.hidden = true;
     confirmBox.hidden = false;
+    copied = false;
+    document.getElementById("quote-copy").textContent = t("quote.copy");
     document.getElementById("quote-ref").textContent = ref;
     document.getElementById("quote-copy-source").value = body;
-    document.getElementById("quote-mailto").href = "mailto:" + email + "?subject=" + encodeURIComponent("Demande de devis " + ref) + "&body=" + encodeURIComponent(body);
+    document.getElementById("quote-mailto").href = "mailto:" + email + "?subject=" + encodeURIComponent(t("mail.subject", { ref: ref })) + "&body=" + encodeURIComponent(body);
     var title = document.getElementById("quote-confirm-title");
     if (title) title.focus();
   }
@@ -296,11 +303,12 @@
   document.getElementById("quote-copy").addEventListener("click", function () {
     var source = document.getElementById("quote-copy-source");
     var button = document.getElementById("quote-copy");
-    function copied() {
-      button.textContent = "Récapitulatif copié";
+    function markCopied() {
+      copied = true;
+      button.textContent = t("quote.copied");
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(source.value).then(copied).catch(function () {
+      navigator.clipboard.writeText(source.value).then(markCopied).catch(function () {
         source.focus();
         source.select();
       });
@@ -315,7 +323,8 @@
     syncJobs();
     confirmBox.hidden = true;
     formWrap.hidden = false;
-    document.getElementById("quote-copy").textContent = "Copier le récapitulatif";
+    copied = false;
+    document.getElementById("quote-copy").textContent = t("quote.copy");
     show(0, true);
   });
 
@@ -337,6 +346,15 @@
     show(trade && job ? 2 : (trade ? 1 : 0), true);
     var motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
     document.getElementById("devis").scrollIntoView({ behavior: motion });
+  });
+
+  window.Rhinovate.onChange(function () {
+    var step = steps[current];
+    var errorBox = step.querySelector(".step-error");
+    var hadError = (errorBox && errorBox.textContent !== "") || step.querySelector("[aria-invalid]");
+    show(current, false);
+    if (hadError) validate(current);
+    document.getElementById("quote-copy").textContent = t(copied ? "quote.copied" : "quote.copy");
   });
 
   syncJobs();

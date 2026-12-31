@@ -268,6 +268,78 @@ html.is-ready #loader {
 
 .nav-cta { margin-top: 0.8rem; }
 
+.lang-switch {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--ink);
+  flex: none;
+}
+
+.nav-lang { margin: 0.7rem 0 0.2rem; align-self: flex-start; }
+
+.lang-switch button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 0;
+  border-right: 1px solid var(--ink);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  padding: 0 0.55rem;
+}
+
+.lang-switch button:last-child { border-right: 0; }
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--white);
+}
+
+.cookie-banner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem 1rem;
+  padding: 0.9rem max(1rem, env(safe-area-inset-right)) calc(0.9rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+  background: var(--ink);
+  color: var(--white);
+  border-top: 3px solid var(--green-light);
+}
+
+.cookie-banner[hidden] { display: none !important; }
+
+html.cookie-set #cookie-banner { display: none !important; }
+
+html:not(.cookie-set) body { padding-bottom: 16rem; }
+
+.cookie-banner p {
+  margin: 0;
+  flex: 1 1 16rem;
+}
+
+.cookie-banner .lang-switch {
+  border-color: var(--white);
+}
+
+.cookie-banner .lang-switch button {
+  border-right-color: var(--white);
+  background: transparent;
+  color: var(--white);
+}
+
+.cookie-banner .lang-switch button[aria-pressed="true"] {
+  background: var(--white);
+  color: var(--ink);
+}
+
 .hero-frame {
   position: relative;
   background: var(--ink);
@@ -837,6 +909,7 @@ textarea {
   .choice-grid.three { grid-template-columns: 1fr 1fr 1fr; }
   .contact-grid,
   .footer-grid { grid-template-columns: 1.4fr 1fr; align-items: start; }
+  html:not(.cookie-set) body { padding-bottom: 8rem; }
   .hero-slides { height: 46vw; max-height: 520px; }
 }
 
@@ -859,6 +932,7 @@ textarea {
     padding: 0.4rem 0;
   }
   .nav-cta { display: none; }
+  .nav-lang { margin: 0 0 0 0.35rem; }
   .trade-grid { grid-template-columns: 1fr 1fr 1fr; }
   .job-grid { grid-template-columns: 1fr 1fr 1fr; }
   .flow { grid-template-columns: 1fr 1fr 1fr 1fr; }
@@ -928,9 +1002,11 @@ textarea {
 
 @media print {
   #loader,
+  #cookie-banner,
   .site-header,
   .hero-controls,
   .nav-toggle { display: none !important; }
+  html:not(.cookie-set) body { padding-bottom: 0 !important; }
   .slide { display: none; }
   .slide.is-active { display: block; position: relative; opacity: 1; }
   body { background: white; }

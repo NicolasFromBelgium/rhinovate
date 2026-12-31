@@ -20,6 +20,10 @@
   var delay = 7000;
   var originX = null;
 
+  function t(key) {
+    return window.Rhinovate.t(key);
+  }
+
   function stop() {
     if (timer) window.clearInterval(timer);
     timer = null;
@@ -36,7 +40,7 @@
   function setPaused(next) {
     paused = next;
     pauseBtn.setAttribute("aria-pressed", next ? "true" : "false");
-    pauseBtn.textContent = next ? "Reprendre" : "Pause";
+    pauseBtn.textContent = next ? t("hero.play") : t("hero.pause");
     if (next) stop();
     else play();
   }
@@ -60,12 +64,12 @@
       var trade = slide.getAttribute("data-trade");
       var job = slide.getAttribute("data-job");
       if (trade) {
-        link.textContent = "Devis " + (slide.getAttribute("data-kicker") || "").toLowerCase();
+        link.textContent = t("hero.link." + trade);
         link.setAttribute("data-quote-trade", trade);
         if (job) link.setAttribute("data-quote-job", job);
         else link.removeAttribute("data-quote-job");
       } else {
-        link.textContent = "Préparer un devis";
+        link.textContent = t("hero.link.prepare");
         link.removeAttribute("data-quote-trade");
         link.removeAttribute("data-quote-job");
       }
@@ -118,6 +122,11 @@
   document.addEventListener("visibilitychange", function () {
     if (document.hidden) stop();
     else play();
+  });
+
+  window.Rhinovate.onChange(function () {
+    render(index);
+    pauseBtn.textContent = paused ? t("hero.play") : t("hero.pause");
   });
 
   render(0);

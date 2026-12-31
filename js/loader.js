@@ -19,11 +19,17 @@
   var minimum = reduce ? 0 : 700;
   var loaded = 0;
   var done = false;
+  var lastRatio = 0;
+
+  function t(key, vars) {
+    return window.Rhinovate.t(key, vars);
+  }
 
   function paint(ratio) {
+    lastRatio = ratio;
     var percent = Math.max(0, Math.min(100, Math.round(ratio * 100)));
     bar.style.width = percent + "%";
-    label.textContent = percent >= 100 ? "Ouverture du site" : "Chargement des visuels · " + percent + " %";
+    label.textContent = percent >= 100 ? t("loader.opening") : t("loader.loading", { n: percent });
   }
 
   function finish() {
@@ -58,4 +64,7 @@
   });
 
   window.setTimeout(finish, 4000);
+  window.Rhinovate.onChange(function () {
+    paint(lastRatio);
+  });
 })();
